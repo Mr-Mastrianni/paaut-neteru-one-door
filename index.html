@@ -1064,13 +1064,14 @@ document.addEventListener('DOMContentLoaded',()=>{
       phase='victory';$('victory').hidden=false;paint();
     } else {phase='play';enter();}
   }
-  function ready() {
+  function resetView() {
     generation++;runAbort.abort();runAbort=new AbortController();
     game=new Game();mode='idle';phase='idle';paused=false;pending=null;intents=null;
-    $('review-screen').hidden=true;$('victory').hidden=true;enter();
+    $('review-screen').hidden=true;$('victory').hidden=true;
   }
+  function ready() {resetView();enter();}
   function start(kind,next=[]) {
-    ready();history=[];imported=null;started=new Date().toISOString();
+    resetView();history=[];imported=null;started=new Date().toISOString();
     mode=kind;archiveMode=kind;configs=next;phase='play';$('settings').close();enter();
   }
   function enter() {
